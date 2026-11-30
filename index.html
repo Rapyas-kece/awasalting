@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untukmu ♥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Latar belakang langit senja estetika -->
+<div class="sky" aria-hidden="true">
+  <div class="aurora"></div>
+  <div class="stars" id="stars"></div>
+  <div class="sun"></div>
+  <div class="horizon"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<!-- 1. Kotak hadiah di tengah layar -->
+<main class="stage" id="stage">
+  <div class="gift-wrap" id="giftWrap">
+    <div class="gift-glow"></div>
+    <div class="gift-burst" id="giftBurst" aria-hidden="true"></div>
+    <div class="gift-sparkles" id="giftSparkles" aria-hidden="true"></div>
+    <div class="gift" id="gift" role="button" tabindex="0" aria-label="Buka kotak hadiah">
+      <div class="lid">
+        <span class="bow" aria-hidden="true">
+          <i class="loop-l"></i>
+          <i class="loop-r"></i>
+          <i class="tail-l"></i>
+          <i class="tail-r"></i>
+          <b></b>
+        </span>
+      </div>
+      <div class="box">
+        <span class="tag" aria-hidden="true">♥</span>
+      </div>
+    </div>
+    <p class="hint" id="hint">ketuk kotak hadiahnya</p>
+  </div>
+</main>
+
+<!-- 2. Ledakan bunga memenuhi layar lalu naik ke atas -->
+<div class="flowers" id="flowers" aria-hidden="true"></div>
+
+<!-- 3. Amplop surat naik dari bawah -->
+<div class="env-wrap" id="envWrap" hidden>
+  <div class="env" id="envelope" role="button" tabindex="0" aria-label="Buka amplop surat">
+    <div class="env-back"></div>
+    <div class="env-liner"></div>
+    <div class="env-paper">
+      <span class="env-stamp" aria-hidden="true">✦</span>
+      <span>untukmu</span>
+    </div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+    <div class="seal" aria-hidden="true">♥</div>
+  </div>
+  <p class="hint" id="hint2">ada surat untukmu, ketuk untuk membuka</p>
+</div>
+
+<!-- 4. Isi surat -->
+<section class="letter" id="letter" hidden aria-label="Isi surat cinta">
+  <article class="sheet" id="sheet">
+    <div class="sheet-ornament top" aria-hidden="true">✦ ❦ ✦</div>
+
+    <header class="l-head">
+      <p class="eyebrow" id="letterEyebrow">Sebuah surat kecil</p>
+      <h1 id="toName">Untukmu</h1>
+      <div class="divider" aria-hidden="true"><span>♥</span></div>
+      <div class="note" id="openNote"></div>
+    </header>
+
+    <section class="block" aria-labelledby="h-photos">
+      <h2 id="h-photos">Potongan hari kita</h2>
+      <p class="block-sub">Ketuk foto mana saja untuk melihat lebih dekat</p>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="block" aria-labelledby="h-video">
+      <h2 id="h-video">Video kecil dari kita</h2>
+      <div class="video-frame">
+        <video class="video" id="memoryVideo" controls playsinline preload="metadata" src="video.mp4"></video>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="h-song">
+      <h2 id="h-song">Lagu untukmu</h2>
+      <div class="player song" id="songPlayer">
+        <div class="turntable" aria-hidden="true">
+          <div class="vinyl"><i></i></div>
+          <div class="tonearm"></div>
+        </div>
+        <div class="p-body">
+          <p class="p-title" id="songTitle"></p>
+          <p class="p-sub" id="songArtist"></p>
+          <div class="p-ctrl">
+            <button class="p-btn" type="button" aria-label="Putar atau jeda lagu"><span></span></button>
+            <input class="p-range" type="range" min="0" max="100" value="0" step="0.1" aria-label="Posisi lagu">
+            <span class="p-time">0:00 / 0:00</span>
+          </div>
+          <div class="p-err" hidden>
+            <span>File <code>slide away.mpeg</code> tidak dapat diputar di browser ini.</span>
+            <label class="p-pick">Pilih file audio<input type="file" accept="audio/*" hidden></label>
+          </div>
+        </div>
+      </div>
+
+      <figure class="lyric-card">
+        <blockquote class="lyric" id="lyric"></blockquote>
+        <figcaption class="lyric-credit" id="lyricCredit"></figcaption>
+      </figure>
+    </section>
+
+    <section class="block" aria-labelledby="h-voice">
+      <h2 id="h-voice">Suaraku untukmu</h2>
+      <div class="player voice" id="voicePlayer">
+        <div class="p-body">
+          <div class="voice-head">
+            <span class="voice-badge">Pesan Suara</span>
+            <span class="p-time">0:00 / 0:00</span>
+          </div>
+          <div class="p-ctrl">
+            <button class="p-btn" type="button" aria-label="Putar atau jeda pesan suara"><span></span></button>
+            <div class="bars" aria-hidden="true"></div>
+          </div>
+          <input class="p-range" type="range" min="0" max="100" value="0" step="0.1" aria-label="Posisi pesan suara">
+          <div class="p-err" hidden>
+            <span>File <code>voicefromkkravid.mp4</code> tidak dapat diputar di browser ini.</span>
+            <label class="p-pick">Pilih file suara<input type="file" accept="audio/*,video/mp4" hidden></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block closing" aria-labelledby="h-closing">
+      <h2 id="h-closing">Satu hal lagi</h2>
+      <div id="closing"></div>
+      <p class="sign" id="signName"></p>
+    </section>
+
+    <div class="sheet-footer">
+      <button class="again" id="again" type="button">buka hadiahnya lagi</button>
+    </div>
+  </article>
+</section>
+
+<!-- Kontrol musik mini melayang saat membaca surat -->
+<button class="mini-music" id="miniMusic" type="button" hidden aria-label="Putar atau jeda musik latar">
+  <span class="mm-dot" aria-hidden="true"></span>
+  <span class="mm-label">Musik</span>
+</button>
+
+<!-- Lightbox galeri foto -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+  <button class="lb-close" id="lbClose" type="button" aria-label="Tutup foto">&times;</button>
+  <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Foto sebelumnya">&#8249;</button>
+  <figure class="lb-figure">
+    <img id="lbImg" alt="">
+    <figcaption>
+      <span id="lbCap"></span>
+      <small id="lbCount"></small>
+    </figcaption>
+  </figure>
+  <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Foto berikutnya">&#8250;</button>
+</div>
+
+<audio id="song" src="slide%20away.mpeg" loop preload="auto"></audio>
+<audio id="voice" src="voicefromkkravid.mp4" preload="metadata"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
